@@ -111,7 +111,7 @@ class CmdReader {
 
   Cmd ParseLine(const std::string& line) {
     std::string curr_line{};
-    Cmd ans{"None"};
+    Cmd ans{"None", std::vector<std::string>(0, "")};
     int words_counter{};
     for (const auto& elem : line) {
       if (elem != ' ') {
