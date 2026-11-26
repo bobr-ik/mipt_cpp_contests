@@ -106,7 +106,7 @@ class LabList {
 
 class CmdReader {
  private:
-  std::unordered_map<std::string, std::function<void(std::vector<std::string>)>> commands;
+  std::unordered_map<std::string, std::function<void(std::vector<std::string>&)>> commands;
   LabList& lab_list;
 
   Cmd ParseLine(const std::string& line) {
@@ -139,7 +139,7 @@ class CmdReader {
 
  public:
   CmdReader(LabList& lab_list) : lab_list(lab_list) {
-    commands["add"] = [this](std::vector<std::string> args) {
+    commands["add"] = [this](std::vector<std::string>& args) {
       if (args.size() != 2) {
         throw ParseError("Invalid amount of args. 2 Args expected");
       }
@@ -150,25 +150,25 @@ class CmdReader {
       }
     };
 
-    commands["undo"] = [this](std::vector<std::string> args) {
+    commands["undo"] = [this](std::vector<std::string>& args) {
       if (args.size() != 0) {
         throw ParseError("Invalid amount of args. 0 Args expected");
       }
       this->lab_list.Undo();
     };
-    commands["list"] = [this](std::vector<std::string> args) {
+    commands["list"] = [this](std::vector<std::string>& args) {
       if (args.size() != 0) {
         throw ParseError("Invalid amount of args. 0 Args expected");
       }
       this->lab_list.List();
     };
-    commands["stop"] = [](std::vector<std::string> args) {
+    commands["stop"] = [](std::vector<std::string>& args) {
       if (args.size() != 0) {
         throw ParseError("Invalid amount of args. 0 Args expected");
       }
       throw Terminate();
     };
-    commands["change"] = [this](std::vector<std::string> args) {
+    commands["change"] = [this](std::vector<std::string>& args) {
       if (args.size() != 2) {
         throw ParseError("Invalid amount of args. 2 Args expected");
       }
