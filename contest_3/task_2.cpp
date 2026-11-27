@@ -6,10 +6,8 @@
 #include <unordered_map>
 #include <vector>
 
-
-// шаблон не долженкомпилироваться для Journal<std::vector<int>, int>, тк вектор нельзя вывести. 
+// шаблон не долженкомпилироваться для Journal<std::vector<int>, int>, тк вектор нельзя вывести.
 // Из допов добавил специализацию для строк, чтобыони в кавычках выводились
-
 
 class LabError : public std::exception {
  protected:
@@ -83,17 +81,17 @@ class Pair<std::string, std::string> {
   std::string first;
   std::string second;
 
-  Pair(std::string first, std::string second) : first(std::move(first)), second(std::move(second)) {}
+  Pair(std::string first, std::string second)
+      : first(std::move(first)), second(std::move(second)) {}
 
   bool operator==(const Pair& other) const {
     return first == other.first && second == other.second;
   }
 
   friend std::ostream& operator<<(std::ostream& os, const Pair& p) {
-    return os << '"' << p.first << ", " << p.second << '"';
+    return os << "(\"" << p.first << "\", \"" << p.second << "\")";
   }
 };
-
 
 struct Cmd {
   std::string cmd;
@@ -134,7 +132,7 @@ class CmdReader {
  private:
   std::unordered_map<std::string, std::function<void(std::vector<std::string>&)>> commands;
   Journal<std::string, int>& rooms;
-  Journal<int, std::string>& cources;
+  Journal<int, std::string>& courses;
 
   Cmd ParseLine(const std::string& line) {
     std::string curr_line{};
@@ -165,8 +163,8 @@ class CmdReader {
   }
 
  public:
-  CmdReader(Journal<std::string, int>& rooms, Journal<int, std::string>& cources)
-      : rooms(rooms), cources(cources) {
+  CmdReader(Journal<std::string, int>& rooms, Journal<int, std::string>& courses)
+      : rooms(rooms), courses(courses) {
     commands["quit"] = [](std::vector<std::string>& args) {
       if (args.size() != 0) {
         throw ParseError("Invalid amount of args. 0 Args expected");
@@ -180,8 +178,8 @@ class CmdReader {
       try {
         if (args[0] == "room") {
           this->rooms.Put(Pair<std::string, int>(args[1], std::stoi(args[2])));
-        } else if (args[0] == "cource") {
-          this->cources.Put(Pair<int, std::string>(std::stoi(args[1]), args[2]));
+        } else if (args[0] == "course") {
+          this->courses.Put(Pair<int, std::string>(std::stoi(args[1]), args[2]));
         } else {
           throw ValueError("Invalid collection");
         }
@@ -196,8 +194,8 @@ class CmdReader {
       }
       if (args[0] == "room") {
         this->rooms.Print();
-      } else if (args[0] == "cource") {
-        this->cources.Print();
+      } else if (args[0] == "course") {
+        this->courses.Print();
       } else {
         throw ValueError("Invalid collection");
       }
@@ -211,8 +209,8 @@ class CmdReader {
         bool res;
         if (args[0] == "room") {
           res = this->rooms.IsEq(std::stoi(args[1]), std::stoi(args[2]));
-        } else if (args[0] == "cource") {
-          res = this->cources.IsEq(std::stoi(args[1]), std::stoi(args[2]));
+        } else if (args[0] == "course") {
+          res = this->courses.IsEq(std::stoi(args[1]), std::stoi(args[2]));
         } else {
           throw ValueError("Invalid collection");
         }
@@ -231,11 +229,10 @@ class CmdReader {
         throw ParseError("Invalid amount of args. 2 Args expected");
       }
       try {
-        bool res;
         if (args[0] == "room") {
           std::cout << this->rooms.FindFirst(args[1]) << '\n';
-        } else if (args[0] == "cource") {
-          std::cout << this->cources.FindFirst(std::stoi(args[1])) << '\n';
+        } else if (args[0] == "course") {
+          std::cout << this->courses.FindFirst(std::stoi(args[1])) << '\n';
         } else {
           throw ValueError("Invalid collection");
         }
@@ -261,8 +258,8 @@ class CmdReader {
 
 int main() {
   Journal<std::string, int> rooms;
-  Journal<int, std::string> cources;
-  CmdReader cmd_reader{rooms, cources};
+  Journal<int, std::string> courses;
+  CmdReader cmd_reader{rooms, courses};
   while (true) {
     try {
       cmd_reader.ReadCmd();
