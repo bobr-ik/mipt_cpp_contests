@@ -99,20 +99,20 @@ class Draft {
 };
 
 int main() {
-  std::unordered_map<std::string, Draft> drafts;
+  std::unordered_map<std::string, Draft> drafts{};
 
-  std::string cmd;
+  std::string cmd{};
   while (true) {
     std::cin >> cmd;
 
     if (cmd == "new") {
-      std::string name;
+      std::string name{};
       std::cin >> name;
 
       drafts.insert_or_assign(name, Draft{});
     } else if (cmd == "append") {
-      std::string name;
-      std::string text;
+      std::string name{};
+      std::string text{};
       std::cin >> name >> text;
 
       try {
@@ -122,8 +122,8 @@ int main() {
         std::cout << "no such draft\n";
       }
     } else if (cmd == "copy") {
-      std::string dst;
-      std::string src;
+      std::string dst{};
+      std::string src{};
       std::cin >> dst >> src;
 
       try {
@@ -132,8 +132,8 @@ int main() {
         std::cout << "no such draft\n";
       }
     } else if (cmd == "move") {
-      std::string dst;
-      std::string src;
+      std::string dst{};
+      std::string src{};
       std::cin >> dst >> src;
 
       try {
@@ -142,7 +142,7 @@ int main() {
         std::cout << "no such draft\n";
       }
     } else if (cmd == "show") {
-      std::string name;
+      std::string name{};
       std::cin >> name;
 
       try {
